@@ -331,6 +331,12 @@ def apply_labels(flows, labelled_flows, bin_labels, mc_labels, traffic_label, tr
                 flow['label'] = mc_labels.get(traffic_label,np.array([0.,1.]))  # assign the correct attack label]
                 flow['label_string'] = traffic_label if traffic_label in mc_labels.keys() else list(mc_labels)[1]
 
+            if traffic_type == 'ddos' and bin_label == 0:
+                continue
+
+            if traffic_type == 'benign' and bin_label > 0:
+                continue
+
         for flow_key, packet_list in flow.items():
             # relative time wrt the time of the first packet in the flow
             if flow_key != 'label' and flow_key != 'label_string':
@@ -492,7 +498,7 @@ def main(argv):
                         help='Folder with the dataset')
     parser.add_argument('-o', '--output_folder', nargs='+', type=str,
                         help='Output folder')
-    parser.add_argument('-f', '--traffic_type', default='all', nargs='?', type=str,
+    parser.add_argument('-f', '--traffic_type', default='all', choices=['all', 'benign', 'ddos'], type=str,
                         help='Type of flow to process (all, benign, ddos)')
     parser.add_argument('-p', '--preprocess_folder', nargs='+', type=str,
                         help='Folder with preprocessed data')
