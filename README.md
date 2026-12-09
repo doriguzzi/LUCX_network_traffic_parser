@@ -221,7 +221,7 @@ The notebook provides all the instructions required to execute each cell.
 
 If you are using LUCX's code for scientific research, please cite the related paper in your manuscript as follows:
 
-*Doriguzzi-Corin, Roberto, Silvio Cretti, and Silvio Ranise. "Federated Learning in the Wild: A Comparative Study for Cybersecurity under Non-IID and Unbalanced Settings." arXiv preprint arXiv:2509.17836 (2026).*
+*Doriguzzi-Corin, Roberto, Silvio Cretti, Petr Sabel, and Silvio Ranise. "Federated Learning in the Wild: A Comparative Study for Cybersecurity under Non-IID and Unbalanced Settings." arXiv preprint arXiv:2509.17836 (2026).*
 
 ## License
 
