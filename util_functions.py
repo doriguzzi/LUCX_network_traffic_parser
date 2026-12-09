@@ -1,4 +1,4 @@
-# Copyright (c) 2025 @ FBK - Fondazione Bruno Kessler
+# Copyright (c) 2026 @ FBK - Fondazione Bruno Kessler
 # Author: Roberto Doriguzzi-Corin
 # Project: LUCX: LUCID network traffic parser eXtended
 #
@@ -29,16 +29,16 @@ TRAIN_SIZE = 0.90 # size of the training set wrt the total number of samples
 
 # Categorical feature possible values
 categorical_features = dict(
-    protocols = ['arp','data','dns','ftp','http','icmp','ip','ssdp','ssl','telnet','tcp','udp'],# 'tls_record_versions' : ['0x0300','0x0301','0x0302','0x0303','0x0304']
+    protocols = ['arp','data','dns','ftp','http','icmp','ip','ssdp','ssl','telnet','tcp','tls','udp'],# 'tls_record_versions' : ['0x0300','0x0301','0x0302','0x0303','0x0304']
     ip_flags = ['df','mf','rb'],
     tcp_flags = ['ack','cwr','ece','fin','push','reset','syn','urg']
 )
 tls_categorical_features = dict(
 tls_record_versions = ['0x0300','0x0301','0x0302','0x0303','0x0304'],
 tls_handshake_extensions_supported_version = ['0x0300','0x0301','0x0302','0x0303','0x0304'],
-tls_handshake_types = ['0x00','0x01','0x02','0x0b','0x0c','0x0d','0x0e','0x0f','0x10','0x14','0x15','0x16','0x17','0x18','0x19','0x1a','0xfe'],
-tls_handshake_ciphersuites = ['0xC02F','0xC02B','0xC030','0xC02C','0x1301','0x1302','0x1303','0x1304','0x1305', '0x002F', '0x0035', '0x009C', '0x0000'],
-tls_record_content_type = ['0x14','0x15','0x16','0x17','0x18']
+tls_handshake_types = ['0','1','2','11','12','13','14','15','16','20','21','22','23','24','25','26','254'],
+tls_handshake_ciphersuites = ['0xc02f','0xc02b','0xc030','0xc02c','0x1301','0x1302','0x1303','0x1304','0x1305', '0x002f', '0x0035', '0x009c', '0x0000'],
+tls_record_content_type = ['20','21','22','23','24']
 )
 
 
@@ -149,9 +149,17 @@ def split_sentence(sentence):
     # Remove empty strings
     return [w for w in words if w]
 
+def get_field_values(layer, field_name):
+    field = getattr(layer, field_name, None)
+
+    if field is None:
+        return ''
+
+    return ' '.join(f.show for f in field.all_fields)
+
 def sentence_to_encoding(sentence, encoding_lookup):
     encoding = []
-    tokens = split_sentence(sentence)
+    tokens = split_sentence(sentence.lower())
     for token in tokens:
         if encoding_lookup.get(token) is not None:
             encoding.append(encoding_lookup[token])

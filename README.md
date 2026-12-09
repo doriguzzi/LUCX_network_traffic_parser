@@ -94,7 +94,7 @@ The first row contains the first packet of a sub‑flow, which is also the first
 | 0         | 0             | 0      | 0           | ... | 0         |
 
 
-For each sample the current number of features is 78, including TLS-specific features such as record versions, handshake extensions and types, etc. The full list of features is available in the [Appendix](#appendix:-traffic-flow-features) at the end of this README.
+For each sample the current number of features is 79 with TLS-specific feature extraction enabled, or 33 without it. The full list of features is available in the [Appendix](#appendix:-traffic-flow-features) at the end of this README.
 Like in LUCID, LUCX collects a configurable pre-defined number of packets for each sub-flow. This number can be configured through the command-line option ```--packets_per_flow ``` described below. Packets exceeding this number are discarded, while sub-flows with a number of packets smaller than ```--packets_per_flow ``` are zero-padded, like shown in the example above.
 ### Statistical features
 The statistical version of the features consists of a vector representation of traffic sub‑flows, where each sub‑flow is represented as a vector of statistical features collected within a time window. For example, the first feature is the average inter‑arrival time between packets of the same sub‑flow, while the second feature is the average packet length, and so on.
@@ -221,7 +221,7 @@ The notebook provides all the instructions required to execute each cell.
 
 If you are using LUCX's code for scientific research, please cite the related paper in your manuscript as follows:
 
-*Doriguzzi-Corin, Roberto, Silvio Cretti, Petr Sabel and Silvio Ranise. "Federated Learning in the Wild: A Comparative Study for Cybersecurity under Non-IID and Unbalanced Settings." arXiv preprint arXiv:2509.17836 (2026).*
+*Doriguzzi-Corin, Roberto, Silvio Cretti, and Silvio Ranise. "Federated Learning in the Wild: A Comparative Study for Cybersecurity under Non-IID and Unbalanced Settings." arXiv preprint arXiv:2509.17836 (2026).*
 
 ## License
 
@@ -250,67 +250,68 @@ The term "Count" for statistical features refers to the number of packets in whi
 | 12 | `protocols_icmp` | Indicator for ICMP packets | Count for ICMP packets |
 | 13 | `protocols_ip` | Indicator for generic IP packets | Count for generic IP packets |
 | 14 | `protocols_ssdp` | Indicator for SSDP service discovery packets | Count for SSDP service discovery packets |
-| 15 | `protocols_ssl` | Indicator for SSL/TLS packets | Count for SSL/TLS packets |
+| 15 | `protocols_ssl` | Indicator for SSL protocol packets | Count for SSL protocol packets |
 | 16 | `protocols_telnet` | Indicator for Telnet protocol packets | Count for Telnet protocol packets |
 | 17 | `protocols_tcp` | Indicator for TCP packets | Count for TCP packets |
-| 18 | `protocols_udp` | Indicator for UDP packets | Count for UDP packets |
-| 19 | `TCP_length` | TCP segment length | TCP segment length |
-| 20 | `TCP_flags_ack` | ACK flag indicator | ACK flag count |
-| 21 | `TCP_flags_cwr` | CWR flag indicator | CWR flag count |
-| 22 | `TCP_flags_ece` | ECE flag indicator | ECE flag count |
-| 23 | `TCP_flags_fin` | FIN flag indicator | FIN flag count |
-| 24 | `TCP_flags_push` | PSH flag indicator | PSH flag count |
-| 25 | `TCP_flags_reset` | RST flag indicator | RST flag count |
-| 26 | `TCP_flags_syn` | SYN flag indicator | SYN flag count |
-| 27 | `TCP_flags_urg` | URG flag indicator | URG flag count |
-| 28 | `TCP_window_size` | TCP advertised window size | Average TCP advertised window size |
-| 29 | `tls_record_versions_0x0300` | Indicator for TLS record version SSL 3.0 | Count for TLS record version SSL 3.0 |
-| 30 | `tls_record_versions_0x0301` | Indicator for TLS record version 1.0 | Count for TLS record version 1.0 |
-| 31 | `tls_record_versions_0x0302` | Indicator for TLS record version 1.1 | Count for TLS record version 1.1 |
-| 32 | `tls_record_versions_0x0303` | Indicator for TLS record version 1.2 | Count for TLS record version 1.2 |
-| 33 | `tls_record_versions_0x0304` | Indicator for TLS record version 1.3 | Count for TLS record version 1.3 |
-| 34 | `tls_handshake_extensions_supported_version_0x0300` | Indicator for Supported version ext: SSL 3.0 | Count for Supported version ext: SSL 3.0 |
-| 35 | `tls_handshake_extensions_supported_version_0x0301` | Indicator for Supported version ext: TLS 1.0 | Count for Supported version ext: TLS 1.0 |
-| 36 | `tls_handshake_extensions_supported_version_0x0302` | Indicator for Supported version ext: TLS 1.1 | Count for Supported version ext: TLS 1.1 |
-| 37 | `tls_handshake_extensions_supported_version_0x0303` | Indicator for Supported version ext: TLS 1.2 | Count for Supported version ext: TLS 1.2 |
-| 38 | `tls_handshake_extensions_supported_version_0x0304` | Indicator for Supported version ext: TLS 1.3 | Count for Supported version ext: TLS 1.3 |
-| 39 | `tls_handshake_types_0x00` | Indicator for TLS ClientHello | Count for TLS ClientHello |
-| 40 | `tls_handshake_types_0x01` | Indicator for TLS ServerHello | Count for TLS ServerHello |
-| 41 | `tls_handshake_types_0x02` | Indicator for TLS HelloVerifyRequest | Count for TLS HelloVerifyRequest |
-| 42 | `tls_handshake_types_0x0b` | Indicator for TLS Certificate | Count for TLS Certificate |
-| 43 | `tls_handshake_types_0x0c` | Indicator for TLS ServerKeyExchange | Count for TLS ServerKeyExchange |
-| 44 | `tls_handshake_types_0x0d` | Indicator for TLS CertificateRequest | Count for TLS CertificateRequest |
-| 45 | `tls_handshake_types_0x0e` | Indicator for TLS ServerHelloDone | Count for TLS ServerHelloDone |
-| 46 | `tls_handshake_types_0x0f` | Indicator for TLS CertificateVerify | Count for TLS CertificateVerify |
-| 47 | `tls_handshake_types_0x10` | Indicator for TLS ClientKeyExchange | Count for TLS ClientKeyExchange |
-| 48 | `tls_handshake_types_0x14` | Indicator for TLS Finished | Count for TLS Finished |
-| 49 | `tls_handshake_types_0x15` | Indicator for TLS CertificateUrl | Count for TLS CertificateUrl |
-| 50 | `tls_handshake_types_0x16` | Indicator for TLS CertificateStatus | Count for TLS CertificateStatus |
-| 51 | `tls_handshake_types_0x17` | Indicator for TLS SupplementalData | Count for TLS SupplementalData |
-| 52 | `tls_handshake_types_0x18` | Indicator for TLS KeyUpdate (1.3) | Count for TLS KeyUpdate (1.3) |
-| 53 | `tls_handshake_types_0x19` | Indicator for TLS MessageHash (1.3) | Count for TLS MessageHash (1.3) |
-| 54 | `tls_handshake_types_0x1a` | Indicator for TLS EndOfEarlyData (1.3) | Count for TLS EndOfEarlyData (1.3) |
-| 55 | `tls_handshake_types_0xfe` | Indicator for GREASE handshake value | Count for GREASE handshake value |
-| 56 | `tls_handshake_ciphersuites_0xC02F` | Indicator for TLS_ECDHE_RSA_AES_128_GCM_SHA256 | Count for TLS_ECDHE_RSA_AES_128_GCM_SHA256 |
-| 57 | `tls_handshake_ciphersuites_0xC02B` | Indicator for TLS_ECDHE_ECDSA_AES_128_GCM_SHA256 | Count for TLS_ECDHE_ECDSA_AES_128_GCM_SHA256 |
-| 58 | `tls_handshake_ciphersuites_0xC030` | Indicator for TLS_ECDHE_RSA_AES_256_GCM_SHA384 | Count for TLS_ECDHE_RSA_AES_256_GCM_SHA384 |
-| 59 | `tls_handshake_ciphersuites_0xC02C` | Indicator for TLS_ECDHE_ECDSA_AES_256_GCM_SHA384 | Count for TLS_ECDHE_ECDSA_AES_256_GCM_SHA384 |
-| 60 | `tls_handshake_ciphersuites_0x1301` | Indicator for TLS_AES_128_GCM_SHA256 | Count for TLS_AES_128_GCM_SHA256 |
-| 61 | `tls_handshake_ciphersuites_0x1302` | Indicator for TLS_AES_256_GCM_SHA384 | Count for TLS_AES_256_GCM_SHA384 |
-| 62 | `tls_handshake_ciphersuites_0x1303` | Indicator for TLS_CHACHA20_POLY1305_SHA256 | Count for TLS_CHACHA20_POLY1305_SHA256 |
-| 63 | `tls_handshake_ciphersuites_0x1304` | Indicator for TLS_AES_128_CCM_SHA256 | Count for TLS_AES_128_CCM_SHA256 |
-| 64 | `tls_handshake_ciphersuites_0x1305` | Indicator for TLS_AES_128_CCM_8_SHA256 | Count for TLS_AES_128_CCM_8_SHA256 |
-| 65 | `tls_handshake_ciphersuites_0x002F` | Indicator for TLS_RSA_AES_128_CBC_SHA | Count for TLS_RSA_AES_128_CBC_SHA |
-| 66 | `tls_handshake_ciphersuites_0x0035` | Indicator for TLS_RSA_AES_256_CBC_SHA | Count for TLS_RSA_AES_256_CBC_SHA |
-| 67 | `tls_handshake_ciphersuites_0x009C` | Indicator for TLS_RSA_AES_128_GCM_SHA256 | Count for TLS_RSA_AES_128_GCM_SHA256 |
-| 68 | `tls_handshake_ciphersuites_0x0000` | Indicator for Empty/illegal ciphersuite value | Count for Empty/illegal ciphersuite value |
-| 69 | `tls_record_content_type_0x14` | Indicator for ChangeCipherSpec record | Count for ChangeCipherSpec record |
-| 70 | `tls_record_content_type_0x15` | Indicator for Alert record | Count for Alert record |
-| 71 | `tls_record_content_type_0x16` | Indicator for Handshake record | Count for Handshake record |
-| 72 | `tls_record_content_type_0x17` | Indicator for Application Data record | Count for Application Data record |
-| 73 | `tls_record_content_type_0x18` | Indicator for Heartbeat record | Count for Heartbeat record |
-| 74 | `TLS_record_length` | TLS record payload length | Average TLS record payload length |
-| 75 | `UDP_length` | UDP datagram length | Average UDP datagram length |
-| 76 | `ICMP_type` | ICMP message type | Average ICMP message type |
-| 77 | `ICMP_code` | ICMP subtype/code | Average ICMP subtype/code |
-| 78 | `Packets` | N/A | Total number of packets in the flow |
+| 18 | `protocols_tls` | Indicator for TLS packets | Count for TLS packets |
+| 19 | `protocols_udp` | Indicator for UDP packets | Count for UDP packets |
+| 20 | `TCP_length` | TCP segment length | TCP segment length |
+| 21 | `TCP_flags_ack` | ACK flag indicator | ACK flag count |
+| 22 | `TCP_flags_cwr` | CWR flag indicator | CWR flag count |
+| 23 | `TCP_flags_ece` | ECE flag indicator | ECE flag count |
+| 24 | `TCP_flags_fin` | FIN flag indicator | FIN flag count |
+| 25 | `TCP_flags_push` | PSH flag indicator | PSH flag count |
+| 26 | `TCP_flags_reset` | RST flag indicator | RST flag count |
+| 27 | `TCP_flags_syn` | SYN flag indicator | SYN flag count |
+| 28 | `TCP_flags_urg` | URG flag indicator | URG flag count |
+| 29 | `TCP_window_size` | TCP advertised window size | Average TCP advertised window size |
+| 30 | `tls_record_versions_0x0300` | Indicator for TLS record version SSL 3.0 | Count for TLS record version SSL 3.0 |
+| 31 | `tls_record_versions_0x0301` | Indicator for TLS record version 1.0 | Count for TLS record version 1.0 |
+| 32 | `tls_record_versions_0x0302` | Indicator for TLS record version 1.1 | Count for TLS record version 1.1 |
+| 33 | `tls_record_versions_0x0303` | Indicator for TLS record version 1.2 | Count for TLS record version 1.2 |
+| 34 | `tls_record_versions_0x0304` | Indicator for TLS record version 1.3 | Count for TLS record version 1.3 |
+| 35 | `tls_handshake_extensions_supported_version_0x0300` | Indicator for Supported version ext: SSL 3.0 | Count for Supported version ext: SSL 3.0 |
+| 36 | `tls_handshake_extensions_supported_version_0x0301` | Indicator for Supported version ext: TLS 1.0 | Count for Supported version ext: TLS 1.0 |
+| 37 | `tls_handshake_extensions_supported_version_0x0302` | Indicator for Supported version ext: TLS 1.1 | Count for Supported version ext: TLS 1.1 |
+| 38 | `tls_handshake_extensions_supported_version_0x0303` | Indicator for Supported version ext: TLS 1.2 | Count for Supported version ext: TLS 1.2 |
+| 39 | `tls_handshake_extensions_supported_version_0x0304` | Indicator for Supported version ext: TLS 1.3 | Count for Supported version ext: TLS 1.3 |
+| 40 | `tls_handshake_types_0x00` | Indicator for TLS ClientHello | Count for TLS ClientHello |
+| 41 | `tls_handshake_types_0x01` | Indicator for TLS ServerHello | Count for TLS ServerHello |
+| 42 | `tls_handshake_types_0x02` | Indicator for TLS HelloVerifyRequest | Count for TLS HelloVerifyRequest |
+| 43 | `tls_handshake_types_0x0b` | Indicator for TLS Certificate | Count for TLS Certificate |
+| 44 | `tls_handshake_types_0x0c` | Indicator for TLS ServerKeyExchange | Count for TLS ServerKeyExchange |
+| 45 | `tls_handshake_types_0x0d` | Indicator for TLS CertificateRequest | Count for TLS CertificateRequest |
+| 46 | `tls_handshake_types_0x0e` | Indicator for TLS ServerHelloDone | Count for TLS ServerHelloDone |
+| 47 | `tls_handshake_types_0x0f` | Indicator for TLS CertificateVerify | Count for TLS CertificateVerify |
+| 48 | `tls_handshake_types_0x10` | Indicator for TLS ClientKeyExchange | Count for TLS ClientKeyExchange |
+| 49 | `tls_handshake_types_0x14` | Indicator for TLS Finished | Count for TLS Finished |
+| 50 | `tls_handshake_types_0x15` | Indicator for TLS CertificateUrl | Count for TLS CertificateUrl |
+| 51 | `tls_handshake_types_0x16` | Indicator for TLS CertificateStatus | Count for TLS CertificateStatus |
+| 52 | `tls_handshake_types_0x17` | Indicator for TLS SupplementalData | Count for TLS SupplementalData |
+| 53 | `tls_handshake_types_0x18` | Indicator for TLS KeyUpdate (1.3) | Count for TLS KeyUpdate (1.3) |
+| 54 | `tls_handshake_types_0x19` | Indicator for TLS MessageHash (1.3) | Count for TLS MessageHash (1.3) |
+| 55 | `tls_handshake_types_0x1a` | Indicator for TLS EndOfEarlyData (1.3) | Count for TLS EndOfEarlyData (1.3) |
+| 56 | `tls_handshake_types_0xfe` | Indicator for GREASE handshake value | Count for GREASE handshake value |
+| 57 | `tls_handshake_ciphersuites_0xC02F` | Indicator for TLS_ECDHE_RSA_AES_128_GCM_SHA256 | Count for TLS_ECDHE_RSA_AES_128_GCM_SHA256 |
+| 58 | `tls_handshake_ciphersuites_0xC02B` | Indicator for TLS_ECDHE_ECDSA_AES_128_GCM_SHA256 | Count for TLS_ECDHE_ECDSA_AES_128_GCM_SHA256 |
+| 59 | `tls_handshake_ciphersuites_0xC030` | Indicator for TLS_ECDHE_RSA_AES_256_GCM_SHA384 | Count for TLS_ECDHE_RSA_AES_256_GCM_SHA384 |
+| 60 | `tls_handshake_ciphersuites_0xC02C` | Indicator for TLS_ECDHE_ECDSA_AES_256_GCM_SHA384 | Count for TLS_ECDHE_ECDSA_AES_256_GCM_SHA384 |
+| 61 | `tls_handshake_ciphersuites_0x1301` | Indicator for TLS_AES_128_GCM_SHA256 | Count for TLS_AES_128_GCM_SHA256 |
+| 62 | `tls_handshake_ciphersuites_0x1302` | Indicator for TLS_AES_256_GCM_SHA384 | Count for TLS_AES_256_GCM_SHA384 |
+| 63 | `tls_handshake_ciphersuites_0x1303` | Indicator for TLS_CHACHA20_POLY1305_SHA256 | Count for TLS_CHACHA20_POLY1305_SHA256 |
+| 64 | `tls_handshake_ciphersuites_0x1304` | Indicator for TLS_AES_128_CCM_SHA256 | Count for TLS_AES_128_CCM_SHA256 |
+| 65 | `tls_handshake_ciphersuites_0x1305` | Indicator for TLS_AES_128_CCM_8_SHA256 | Count for TLS_AES_128_CCM_8_SHA256 |
+| 66 | `tls_handshake_ciphersuites_0x002F` | Indicator for TLS_RSA_AES_128_CBC_SHA | Count for TLS_RSA_AES_128_CBC_SHA |
+| 67 | `tls_handshake_ciphersuites_0x0035` | Indicator for TLS_RSA_AES_256_CBC_SHA | Count for TLS_RSA_AES_256_CBC_SHA |
+| 68 | `tls_handshake_ciphersuites_0x009C` | Indicator for TLS_RSA_AES_128_GCM_SHA256 | Count for TLS_RSA_AES_128_GCM_SHA256 |
+| 69 | `tls_handshake_ciphersuites_0x0000` | Indicator for Empty/illegal ciphersuite value | Count for Empty/illegal ciphersuite value |
+| 70 | `tls_record_content_type_0x14` | Indicator for ChangeCipherSpec record | Count for ChangeCipherSpec record |
+| 71 | `tls_record_content_type_0x15` | Indicator for Alert record | Count for Alert record |
+| 72 | `tls_record_content_type_0x16` | Indicator for Handshake record | Count for Handshake record |
+| 73 | `tls_record_content_type_0x17` | Indicator for Application Data record | Count for Application Data record |
+| 74 | `tls_record_content_type_0x18` | Indicator for Heartbeat record | Count for Heartbeat record |
+| 75 | `TLS_record_length` | TLS record payload length | Average TLS record payload length |
+| 76 | `UDP_length` | UDP datagram length | Average UDP datagram length |
+| 77 | `ICMP_type` | ICMP message type | Average ICMP message type |
+| 78 | `ICMP_code` | ICMP subtype/code | Average ICMP subtype/code |
+| 79 | `Packets` | N/A | Total number of packets in the flow |

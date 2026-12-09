@@ -125,9 +125,9 @@ def pyshark_packet_features(pkt,encoding_lookup,tls_fields_count):
                         tls_layer = pkt.tls
                         tls_record_versions =sentence_to_encoding(getattr(tls_layer, 'record_version', '0x0'), encoding_lookup['tls_record_versions'])
                         pf.features_list = pf.features_list + list(tls_record_versions)
-                        tls_handshake_extensions_supported_version =sentence_to_encoding(getattr(tls_layer, 'tls_handshake_extensions_supported_version', '0x0'), encoding_lookup['tls_handshake_extensions_supported_version'])
+                        tls_handshake_extensions_supported_version =sentence_to_encoding(getattr(tls_layer, 'handshake_extensions_supported_version', '0x0'), encoding_lookup['tls_handshake_extensions_supported_version'])
                         pf.features_list = pf.features_list + list(tls_handshake_extensions_supported_version)
-                        tls_handshake_type =sentence_to_encoding(getattr(tls_layer, 'tls_handshake_type', '0x0'), encoding_lookup['tls_handshake_types'])
+                        tls_handshake_type =sentence_to_encoding(getattr(tls_layer, 'handshake_type', '0x0'), encoding_lookup['tls_handshake_types'])
                         pf.features_list = pf.features_list + list(tls_handshake_type)
                         handshake_ciphersuite =sentence_to_encoding(getattr(tls_layer, 'handshake_ciphersuite', '0x0'), encoding_lookup['tls_handshake_ciphersuites'])
                         pf.features_list = pf.features_list + list(handshake_ciphersuite)
@@ -152,7 +152,6 @@ def pyshark_packet_features(pkt,encoding_lookup,tls_fields_count):
         else:
             pf.features_list = pf.features_list + [0]*tls_fields_count + [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  # padding for layer3-only packets (TCP+UDP+ICMP positions)
             tmp_id[4] = 0
-    
         pf.id_fwd = (tmp_id[0], tmp_id[1], tmp_id[2], tmp_id[3], tmp_id[4])
         pf.id_bwd = (tmp_id[2], tmp_id[3], tmp_id[0], tmp_id[1], tmp_id[4])
 
